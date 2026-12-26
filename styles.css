@@ -205,6 +205,7 @@ details[open] > summary::after { transform: translateY(.1em) rotate(225deg); }
 .key dt { font-weight: 600; }
 .group { font: 600 1.125rem/1.45 var(--sans); margin: 1.6rem 0 .85rem; }
 .citations { padding-left: 2.1rem; }
+.citations.working { list-style: none; padding-left: 0; }
 .citations li { padding-left: .38rem; }
 .citations li + li { margin-top: 1.2rem; }
 .citations li::marker { font: 500 .96rem var(--sans); color: var(--secondary); }
