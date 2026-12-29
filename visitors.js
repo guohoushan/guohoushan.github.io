@@ -2,6 +2,8 @@
 (() => {
   'use strict';
   const site = 'guohoushan.github.io';
+  // Owner-selected earlier views, added only to the displayed homepage total.
+  const legacyPageViews = 80;
   const local = ['http://127.0.0.1:8741', 'http://localhost:8741'].includes(location.origin);
   const endpoint = local ? '/api/profile-visits' : document.currentScript.dataset.counter;
   if (!['/', '/index.html'].includes(location.pathname)) return;
@@ -30,7 +32,9 @@
         if (!Number.isSafeInteger(views) || views < 0) throw new Error('Invalid count');
         total += views;
       }
-      if (!Number.isSafeInteger(total)) throw new Error('Invalid total');
+      if (!Number.isSafeInteger(total) || total > Number.MAX_SAFE_INTEGER - legacyPageViews) {
+        throw new Error('Invalid total');
+      }
       return total;
     } finally {
       clearTimeout(timer);
@@ -56,10 +60,10 @@
         body: JSON.stringify({site, zone, newVisit})
       });
     } catch {
-      // The write may have succeeded. Keep a known count and never retry the POST.
-      if (!views) return;
+      // The write may have succeeded. Keep the verified GET count (even zero) and never retry.
     }
-    counter.textContent = views.toLocaleString('en-US') + (views === 1 ? ' page view' : ' page views');
+    const displayed = legacyPageViews + views;
+    counter.textContent = displayed.toLocaleString('en-US') + (displayed === 1 ? ' page view' : ' page views');
     counter.hidden = false;
   }
 
